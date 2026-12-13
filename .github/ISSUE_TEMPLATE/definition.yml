@@ -1,0 +1,58 @@
+name: Share a definition
+description: Maps for a software version Motorlogik doesn't know yet. Community definitions are shared unchecked.
+title: "[ECU] software part-number"
+labels: ["definition"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing. **Never attach your read (.bin / .ori)**: it's Bosch's software, and the numbers and SHA-256 below identify it without it.
+        Don't share DAMOS, A2L or commercial definitions you have no right to share. See [SPEC.md](https://github.com/pedrogbranco/motorlogik-definitions/blob/main/SPEC.md).
+  - type: input
+    id: family
+    attributes: { label: ECU family, description: "ME7, EDC15, M3.8, EDC16 or MED9", placeholder: MED9 }
+    validations: { required: true }
+  - type: input
+    id: software
+    attributes: { label: Software number, placeholder: "1037386817" }
+    validations: { required: true }
+  - type: input
+    id: part_number
+    attributes: { label: Part number, placeholder: 8P0907115K }
+  - type: input
+    id: hardware
+    attributes: { label: Hardware number, placeholder: 0261S02341 }
+  - type: input
+    id: read_sha256
+    attributes: { label: SHA-256 of the read it was made on, description: "Motorlogik fills this in. Or run: certutil -hashfile your.bin SHA256" }
+    validations: { required: true }
+  - type: textarea
+    id: made
+    attributes: { label: How was it made?, description: "Which tools, which files you compared (for example stock against a Stage 1 file), what you logged, and whether an AI helped." }
+    validations: { required: true }
+  - type: textarea
+    id: sources
+    attributes:
+      label: Where each map came from, and how sure you are
+      description: "One line per map: name, source (found-in-file, stock-vs-tuned, code-analysis, own-logging, own-definition, other), confidence (high, medium, low). Low is fine: just be honest. Not needed for a .mldef.json, which carries this."
+  - type: textarea
+    id: definition
+    attributes:
+      label: The definition
+      description: "Paste a .mldef.json (made with prepare-definition or the prepare_definition MCP tool) here, or drag your .mldef.json, .xdf or .kp file into this box to attach it."
+      render: json
+    validations: { required: true }
+  - type: input
+    id: author
+    attributes: { label: Credit, description: "Optional: the name you want credited" }
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send
+      options:
+        - label: I haven't attached or pasted my read (.bin / .ori).
+          required: true
+        - label: The maps are my own work, or come from something I'm free to share (not DAMOS, A2L or a commercial definition).
+          required: true
+        - label: I understand it's shared unchecked, and that wrong maps can damage an engine.
+          required: true
