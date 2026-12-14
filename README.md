@@ -1,6 +1,6 @@
 # Motorlogik community definitions
 
-Map definitions for Bosch ECU software versions that [Motorlogik](https://me7ai.pedrobranco.pt) doesn't know yet, shared by the people who worked them out: on their own, or with the help of an AI.
+Map definitions for Bosch ECU software versions that [Motorlogik](https://motorlogik.pedrobranco.pt) doesn't know yet, shared by the people who worked them out: on their own, or with the help of an AI.
 
 **Community definitions are not checked by anyone.** Motorlogik always shows their maps as *Community · not checked*, with where each map came from and how sure its maker was. A map in the wrong place, or read with the wrong scaling, can damage an engine: compare every map with a stock file and a log before you change it.
 
